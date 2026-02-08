@@ -1,0 +1,145 @@
+[gd_scene load_steps=11 format=3 uid="uid://do4d0lkrbe78j"]
+
+[ext_resource type="Script" uid="uid://dmi5dxls7agly" path="res://scripts/game_over_screen.gd" id="1_300d0"]
+[ext_resource type="FontFile" uid="uid://dtbo7ufseye1o" path="res://assets/fonts/PixelOperator8.ttf" id="2_sypxg"]
+[ext_resource type="AudioStream" uid="uid://dsk8arux4e57g" path="res://assets/sounds/select.wav" id="3_u1k0v"]
+[ext_resource type="AudioStream" uid="uid://c7ausv526nehp" path="res://assets/sounds/enter.wav" id="4_saawl"]
+
+[sub_resource type="Theme" id="Theme_lc2cg"]
+default_font = ExtResource("2_sypxg")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4qo38"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bofot"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vxql2"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7h3br"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yi7kn"]
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+
+[node name="GameOVerScreen" type="ColorRect"]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_300d0")
+
+[node name="GameState" type="Label" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.302083
+anchor_top = 0.185759
+anchor_right = 0.697916
+anchor_bottom = 0.30031
+offset_left = 0.000396729
+offset_top = 8.0
+offset_right = 0.000366211
+offset_bottom = 8.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_sypxg")
+theme_override_font_sizes/font_size = 56
+text = "You won"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Replay" type="Button" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -35.0
+offset_right = 140.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_lc2cg")
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxFlat_4qo38")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bofot")
+theme_override_styles/normal = SubResource("StyleBoxFlat_vxql2")
+action_mode = 0
+text = "Replay"
+
+[node name="Quit" type="Button" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.709644
+anchor_right = 0.5
+anchor_bottom = 0.709644
+offset_left = -141.0
+offset_top = -88.8493
+offset_right = 139.0
+offset_bottom = -16.8493
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_lc2cg")
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxFlat_7h3br")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bofot")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yi7kn")
+theme_override_styles/normal = SubResource("StyleBoxFlat_vxql2")
+action_mode = 0
+text = "Quit"
+metadata/_edit_use_anchors_ = true
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="Select" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("3_u1k0v")
+bus = &"SFX"
+
+[node name="Enter" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("4_saawl")
+bus = &"SFX"
+
+[connection signal="focus_exited" from="Replay" to="." method="_on_replay_focus_exited"]
+[connection signal="mouse_entered" from="Replay" to="." method="_on_replay_mouse_entered"]
+[connection signal="pressed" from="Replay" to="." method="_on_replay_pressed"]
+[connection signal="focus_exited" from="Quit" to="." method="_on_quit_focus_exited"]
+[connection signal="mouse_entered" from="Quit" to="." method="_on_quit_mouse_entered"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
+[connection signal="finished" from="SFX/Enter" to="." method="_on_enter_finished"]
